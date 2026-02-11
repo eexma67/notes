@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Amazing Cake | منيو الحلويات</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C5A55A;
+    --gold-light: #E8D5A3;
+    --gold-glow: rgba(197, 165, 90, 0.12);
+    --dark: #1A1410;
+    --brown: #3E2723;
+    --soft-brown: #6D4C41;
+    --cream: #FBF6EB;
+    --paper: #FFFDF7;
+    --green: #25D366;
+    --green-dark: #1DA851;
+    --red: #D32F2F;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Tajawal', sans-serif;
+    color: var(--brown);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, var(--gold-glow) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, var(--gold-glow) 0%, transparent 50%);
+    padding-bottom: 100px;
+  }
+
+  /* Header / Hero */
+  .hero {
+    background: var(--dark);
+    padding: 36px 20px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(197,165,90,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 80%, rgba(197,165,90,0.1) 0%, transparent 60%);
+  }
+  .hero * { position: relative; }
+  .hero .star { color: var(--gold); font-size: 30px; margin-bottom: 6px; }
+  .hero .brand {
+    font-family: 'Amiri', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 2px;
+    letter-spacing: 1px;
+  }
+  .hero .brand-en {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    color: var(--gold-light);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-weight: 300;
+    opacity: 0.7;
+    direction: ltr;
+  }
+  .hero .tagline {
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+    margin-top: 12px;
+  }
+
+  /* Menu Container */
+  .menu-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  /* Section */
+  .menu-section {
+    background: var(--paper);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 16px rgba(30,20,10,0.06);
+    overflow: hidden;
+    border: 1px solid rgba(197,165,90,0.12);
+  }
+  .section-header {
+    background: linear-gradient(135deg, var(--dark) 0%, #2C1E14 100%);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-icon { font-size: 24px; }
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .section-items { padding: 4px 0; }
+
+  /* Menu Item */
+  .menu-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    gap: 12px;
+    border-bottom: 1px solid rgba(197,165,90,0.08);
+    transition: background 0.2s;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item.selected { background: rgba(197,165,90,0.08); }
+
+  .item-info { flex: 1; min-width: 0; }
+  .item-name {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.3;
+  }
+  .item-desc {
+    font-size: 13px;
+    color: var(--soft-brown);
+    opacity: 0.8;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .item-price {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    direction: ltr;
+    min-width: 55px;
+    text-align: center;
+  }
+
+  /* Quantity Control */
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #F5F0E3;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 100px;
+    border: 1px solid rgba(197,165,90,0.2);
+  }
+  .qty-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--brown);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-family: 'Tajawal', sans-serif;
+  }
+  .qty-btn:hover { background: var(--gold-light); }
+  .qty-btn:active { transform: scale(0.92); }
+  .qty-btn.minus { color: var(--red); }
+  .qty-btn.plus { color: var(--green-dark); }
+  .qty-value {
+    width: 32px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--brown);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Summary Bar */
+  .summary-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark);
+    padding: 12px 16px;
+    z-index: 100;
+    transition: transform 0.3s;
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.2);
+  }
+  .summary-bar.hidden { transform: translateY(100%); }
+  .summary-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    direction: rtl;
+  }
+  .summary-info { flex: 1; }
+  .summary-total {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+  .summary-price {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gold);
+    direction: ltr;
+    display: inline;
+  }
+  .summary-items {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+  .order-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .order-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .order-btn:active { transform: scale(0.97); }
+  .order-btn svg { width: 20px; height: 20px; fill: white; }
+
+  /* Modal Overlay */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--paper);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal-header {
+    background: var(--dark);
+    padding: 20px 24px;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+  }
+  .modal-header h2 {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+    font-size: 24px;
+  }
+  .modal-header p {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .modal-body { padding: 24px; }
+
+  /* Order Summary in Modal */
+  .order-list { margin-bottom: 20px; }
+  .order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(197,165,90,0.2);
+    font-size: 15px;
+  }
+  .order-item:last-child { border-bottom: none; }
+  .order-item-name { color: var(--brown); }
+  .order-item-qty { color: var(--soft-brown); font-size: 13px; }
+  .order-item-price { font-weight: 700; color: var(--gold); direction: ltr; }
+  .order-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0 0;
+    margin-top: 8px;
+    border-top: 2px solid var(--gold);
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .order-total-row .price { color: var(--gold); direction: ltr; }
+
+  /* Form */
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid rgba(197,165,90,0.3);
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    color: var(--brown);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-glow);
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #bbb; }
+  .form-group .input-hint { font-size: 11px; color: var(--soft-brown); margin-top: 4px; opacity: 0.7; }
+  .form-group textarea { resize: vertical; min-height: 60px; }
+  .phone-input { direction: ltr; text-align: left; }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .modal-actions button {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-cancel {
+    background: #f0ebe0;
+    color: var(--brown);
+  }
+  .btn-cancel:hover { background: #e5ded0; }
+  .btn-send {
+    background: var(--green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-send:hover { background: var(--green-dark); }
+  .btn-send svg { width: 20px; height: 20px; fill: white; }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
+  .form-group.error input { border-color: var(--red); }
+  .form-group.error .error-msg { display: block; }
+
+  /* Animations */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .menu-section { animation: fadeUp 0.4s ease both; }
+  .menu-section:nth-child(1) { animation-delay: 0.05s; }
+  .menu-section:nth-child(2) { animation-delay: 0.1s; }
+  .menu-section:nth-child(3) { animation-delay: 0.15s; }
+  .menu-section:nth-child(4) { animation-delay: 0.2s; }
+
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .hero .brand { font-size: 30px; }
+    .menu-item { padding: 12px 14px; gap: 8px; }
+    .item-name { font-size: 16px; }
+    .qty-control { min-width: 90px; }
+    .qty-btn { width: 30px; height: 30px; }
+    .summary-inner { gap: 8px; }
+    .order-btn { padding: 12px 18px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero Header -->
+<div class="hero">
+  <div class="star">✦</div>
+  <div class="brand">The Amazing Cake</div>
+  <div class="brand-en">THE AMAZING CAKE</div>
+  <div class="tagline">تشكيلة فاخرة من أروع الحلويات الشرقية والغربية</div>
+</div>
+
+<!-- Menu -->
+<div class="menu-wrap" id="menuWrap"></div>
+
+<!-- Summary Bar -->
+<div class="summary-bar hidden" id="summaryBar">
+  <div class="summary-inner">
+    <div class="summary-info">
+      <div class="summary-total">الإجمالي: <span class="summary-price" id="totalPrice">£0.00</span></div>
+      <div class="summary-items" id="totalItems">0 أصناف</div>
+    </div>
+    <button class="order-btn" onclick="openModal()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      أطلب الآن
+    </button>
+  </div>
+</div>
+
+<!-- Order Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>✦ تأكيد الطلب ✦</h2>
+      <p>راجع طلبك وأدخل بياناتك</p>
+    </div>
+    <div class="modal-body">
+      <div class="order-list" id="orderList"></div>
+      <div class="order-total-row">
+        <span>الإجمالي</span>
+        <span class="price" id="modalTotal">£0.00</span>
+      </div>
+
+      <hr style="border:none;border-top:1px solid rgba(197,165,90,0.15);margin:20px 0">
+
+      <div class="form-group" id="nameGroup">
+        <label>الاسم الكريم *</label>
+        <input type="text" id="custName" placeholder="أدخل اسمك" autocomplete="name">
+        <div class="error-msg">الرجاء إدخال الاسم</div>
+      </div>
+
+      <div class="form-group" id="phoneGroup">
+        <label>رقم الواتساب *</label>
+        <input type="tel" id="custPhone" class="phone-input" placeholder="+44 7XXX XXXXXX" autocomplete="tel">
+        <div class="input-hint">مع رمز الدولة</div>
+        <div class="error-msg">الرجاء إدخال رقم الواتساب</div>
+      </div>
+
+      <div class="form-group">
+        <label>ملاحظات إضافية</label>
+        <textarea id="custNotes" placeholder="حساسية غذائية، وقت التسليم، أو أي ملاحظة أخرى..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">رجوع</button>
+        <button class="btn-send" onclick="sendOrder()">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          إرسال عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const OWNER_PHONE = "447407186268";
+
+const menuData = [
+  {
+    title: "الحلويات الشرقية",
+    icon: "🧁",
+    items: [
+      { id: "e1", name: "بقلاوة بالفستق الحلبي", desc: "طبقات رقيقة من العجينة المحشوة بالفستق والقطر", price: 8.50 },
+      { id: "e2", name: "كنافة نابلسية بالجبن", desc: "كنافة مقرمشة بحشوة الجبن الطري والقطر العربي", price: 9.00 },
+      { id: "e3", name: "مهلبية بالورد", desc: "بودينج الحليب بماء الورد والفستق المطحون", price: 6.50 },
+      { id: "e4", name: "بسبوسة بالقشطة", desc: "سميد محمّص بالقشطة الطازجة والقطر", price: 7.00 },
+      { id: "e5", name: "قطايف بالجوز والقرفة", desc: "قطايف مقلية محشوة بالجوز والقرفة والقطر", price: 7.50 },
+      { id: "e6", name: "لقيمات بالدبس والسمسم", desc: "كرات مقرمشة مع دبس التمر والسمسم", price: 6.00 },
+    ]
+  },
+  {
+    title: "الحلويات الغربية",
+    icon: "🍰",
+    items: [
+      { id: "w1", name: "تيراميسو كلاسيكي", desc: "طبقات المسكاربوني مع كريمة المسكاربوني والكاكاو", price: 8.00 },
+      { id: "w2", name: "كريم بروليه", desc: "كريمة فرنسية بالفانيلا مع طبقة كراميل مقرمشة", price: 7.50 },
+      { id: "w3", name: "مولتن لافا كيك", desc: "كيك الشوكولاتة بقلب سائل مع آيس كريم الفانيلا", price: 9.50 },
+      { id: "w4", name: "بانا كوتا بالتوت", desc: "حلوى إيطالية بالكريمة وصلصة التوت الطازج", price: 8.00 },
+      { id: "w5", name: "تشيز كيك نيويورك", desc: "تشيز كيك كريمي كلاسيكي مع صلصة الفراولة", price: 8.50 },
+    ]
+  },
+  {
+    title: "أطباق المناسبات الخاصة",
+    icon: "🎉",
+    items: [
+      { id: "s1", name: "طبق المناسبات المشكّل", desc: "تشكيلة فاخرة من أفضل الحلويات (4-6 أشخاص)", price: 28.00 },
+      { id: "s2", name: "برج الشوكولاتة الملكي", desc: "برج من 3 طبقات شوكولاتة بلجيكية مع فواكه طازجة", price: 35.00 },
+      { id: "s3", name: "طبق فواكه الموسم الفاخر", desc: "تشكيلة فواكه موسمية مع صلصة العسل والزعفران", price: 18.00 },
+    ]
+  },
+  {
+    title: "المشروبات",
+    icon: "☕",
+    items: [
+      { id: "d1", name: "شاي مغربي بالنعناع", desc: "شاي أخضر مع النعناع الطازج", price: 4.00 },
+      { id: "d2", name: "قهوة عربية بالهيل", desc: "قهوة محمّصة طازجة مع الهيل والزعفران", price: 4.50 },
+      { id: "d3", name: "عصير الرمان الطازج", desc: "رمان طازج معصور يومياً", price: 5.50 },
+      { id: "d4", name: "سحلب ساخن", desc: "مشروب حليبي دافئ بالقرفة والفستق", price: 5.00 },
+    ]
+  }
+];
+
+// State
+const quantities = {};
+menuData.forEach(sec => sec.items.forEach(item => quantities[item.id] = 0));
+
+function renderMenu() {
+  const wrap = document.getElementById('menuWrap');
+  wrap.innerHTML = menuData.map(section => `
+    <div class="menu-section">
+      <div class="section-header">
+        <span class="section-icon">${section.icon}</span>
+        <span class="section-title">${section.title}</span>
+      </div>
+      <div class="section-items">
+        ${section.items.map(item => `
+          <div class="menu-item${quantities[item.id] > 0 ? ' selected' : ''}" id="item-${item.id}">
+            <div class="item-info">
+              <div class="item-name">${item.name}</div>
+              <div class="item-desc">${item.desc}</div>
+            </div>
+            <div class="item-price">£${item.price.toFixed(2)}</div>
+            <div class="qty-control">
+              <button class="qty-btn minus" onclick="changeQty('${item.id}', -1)">−</button>
+              <span class="qty-value">${quantities[item.id]}</span>
+              <button class="qty-btn plus" onclick="changeQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  quantities[id] = Math.max(0, quantities[id] + delta);
+  updateUI();
+}
+
+function getOrderItems() {
+  const items = [];
+  menuData.forEach(sec => sec.items.forEach(item => {
+    if (quantities[item.id] > 0) {
+      items.push({ ...item, qty: quantities[item.id], subtotal: item.price * quantities[item.id] });
+    }
+  }));
+  return items;
+}
+
+function updateUI() {
+  const items = getOrderItems();
+  const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+  const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+
+  // Update item highlights
+  menuData.forEach(sec => sec.items.forEach(item => {
+    const el = document.getElementById(`item-${item.id}`);
+    if (el) {
+      el.classList.toggle('selected', quantities[item.id] > 0);
+      el.querySelector('.qty-value').textContent = quantities[item.id];
+    }
+  }));
+
+  // Update summary bar
+  const bar = document.getElementById('summaryBar');
+  if (totalQty > 0) {
+    bar.classList.remove('hidden');
+    document.getElementById('totalPrice').textContent = `£${total.toFixed(2)}`;
+    document.getElementById('totalItems').textContent = `${totalQty} ${totalQty === 1 ? 'صنف' : 'أصناف'}`;
+  } else {
+    bar.classList.add('hidden');
+  }
+}
+
+function openModal() {
+  const items = getOrderItems();
+  if (items.length === 0) return;
+
+  const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+  const listEl = document.getElementById('orderList');
+  listEl.innerHTML = items.map(i => `
+    <div class="order-item">
+      <span>
+        <span class="order-item-name">${i.name}</span>
+        <span class="order-item-qty"> × ${i.qty}</span>
+      </span>
+      <span class="order-item-price">£${i.subtotal.toFixed(2)}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('modalTotal').textContent = `£${total.toFixed(2)}`;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function sendOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const notes = document.getElementById('custNotes').value.trim();
+
+  // Validate
+  let valid = true;
+  document.getElementById('nameGroup').classList.remove('error');
+  document.getElementById('phoneGroup').classList.remove('error');
+
+  if (!name) { document.getElementById('nameGroup').classList.add('error'); valid = false; }
+  if (!phone) { document.getElementById('phoneGroup').classList.add('error'); valid = false; }
+  if (!valid) return;
+
+  const items = getOrderItems();
+  const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+
+  // Build WhatsApp message
+  let msg = `🎂 *طلب جديد - The Amazing Cake*\n`;
+  msg += `━━━━━━━━━━━━━━━\n\n`;
+  msg += `👤 *الاسم:* ${name}\n`;
+  msg += `📱 *الواتساب:* ${phone}\n\n`;
+  msg += `📋 *تفاصيل الطلب:*\n`;
+  msg += `───────────────\n`;
+
+  items.forEach(i => {
+    msg += `▪ ${i.name}  ×${i.qty}  —  £${i.subtotal.toFixed(2)}\n`;
+  });
+
+  msg += `───────────────\n`;
+  msg += `💰 *الإجمالي: £${total.toFixed(2)}*\n`;
+
+  if (notes) {
+    msg += `\n📝 *ملاحظات:* ${notes}\n`;
+  }
+
+  msg += `\n━━━━━━━━━━━━━━━\n`;
+  msg += `شكراً لاختياركم The Amazing Cake ✦`;
+
+  const encoded = encodeURIComponent(msg);
+  window.open(`https://wa.me/${OWNER_PHONE}?text=${encoded}`, '_blank');
+}
+
+// Init
+renderMenu();
+updateUI();
+</script>
+</body>
+</html>
